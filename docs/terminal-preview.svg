@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240" width="540" height="240" role="img" aria-label="GCP Emulator Terminal Preview">
+  <title>GCP Emulator Terminal Preview</title>
+  <rect x="1" y="1" width="538" height="238" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="1" y="1" width="538" height="32" rx="10" fill="#161b22"/>
+  <rect x="1" y="22" width="538" height="11" fill="#161b22"/>
+  <line x1="1" y1="33" x2="539" y2="33" stroke="#30363d" stroke-width="1"/>
+  <circle cx="20" cy="17" r="5.5" fill="#ff5f56"/>
+  <circle cx="38" cy="17" r="5.5" fill="#ffbd2e"/>
+  <circle cx="56" cy="17" r="5.5" fill="#27c93f"/>
+  <text x="270" y="21" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">gcp-emulator — bash</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13">
+    <text x="20" y="64" fill="#7ee787">$</text>
+    <text x="36" y="64" fill="#e6edf3">go run ./cmd/gcp-emulator --port 8080</text>
+    <text x="20" y="92" fill="#79c0ff">[gcp]</text>
+    <text x="66" y="92" fill="#e6edf3">BoltDB state loaded (single-file persistence)</text>
+    <text x="20" y="114" fill="#79c0ff">[api]</text>
+    <text x="66" y="114" fill="#e6edf3">IAM · GCS · Compute · Pub/Sub · BigQuery · KMS</text>
+    <text x="20" y="136" fill="#79c0ff">[web]</text>
+    <text x="66" y="136" fill="#e6edf3">Console UI ready at http://127.0.0.1:8080</text>
+    <text x="20" y="170" fill="#7ee787">$</text>
+    <text x="36" y="170" fill="#e6edf3">CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE=http://127.0.0.1:8080/storage/v1/ gcloud storage ls</text>
+  </g>
+</svg>

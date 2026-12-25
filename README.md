@@ -1,8 +1,13 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="GCP Emulator" width="720">
+  <img src="docs/gcp-emulator-hero.png" alt="GCP Emulator — Portable Local Google Cloud Platform Emulator in Go" width="100%">
 </p>
 
-# GCP Emulator
+<p align="center">
+  <img src="https://img.shields.io/badge/language-Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/persistence-BoltDB_(Single_File)-10b981?style=flat-square" alt="BoltDB">
+  <img src="https://img.shields.io/badge/clients-gcloud_%C2%B7_Terraform_%C2%B7_SDKs-4285F4?style=flat-square" alt="gcloud and Terraform">
+  <img src="https://img.shields.io/badge/external_deps-0_(No_Docker)-16a34a?style=flat-square" alt="Zero external deps">
+</p>
 
 A local Google Cloud Platform emulator written in Go. It exposes REST APIs
 compatible with `storage.googleapis.com`, `compute.googleapis.com`, and
@@ -14,6 +19,72 @@ Goal: a portable binary (no Docker, no Postgres, nothing external
 required) that runs the same way on Windows, Linux, or macOS, against
 which you can point the real `gcloud` CLI and the official Google SDKs by
 overriding their API endpoints to `localhost`.
+
+---
+
+## ✨ Key Features
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Single-Binary Portability**
+Written in Go with embedded **BoltDB** persistence — zero Docker, zero Postgres, identical across Linux, macOS, and Windows.
+
+</td>
+<td width="33%" valign="top">
+
+**Real `gcloud` &amp; Terraform**
+Point `gcloud` CLI, Terraform `google` provider, and official GCP SDKs directly at `localhost` endpoint overrides.
+
+</td>
+<td width="33%" valign="top">
+
+**10+ Core GCP Services**
+IAM, GCS (+ notifications), Compute Engine, Pub/Sub, Secret Manager, Artifact Registry, Cloud Run, Functions, SQL, Firestore, BigQuery SQL, KMS.
+
+</td>
+</tr>
+</table>
+
+---
+
+## Quick Usage &amp; Terminal Preview
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+```bash
+# Start local GCP emulator
+go run ./cmd/gcp-emulator --port 8080
+
+# Point real gcloud CLI to localhost
+export CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE=\
+  "http://127.0.0.1:8080/storage/v1/"
+export CLOUDSDK_API_ENDPOINT_OVERRIDES_COMPUTE=\
+  "http://127.0.0.1:8080/compute/v1/"
+
+gcloud storage ls
+```
+
+</td>
+<td width="50%" valign="middle" align="center">
+  <img src="docs/terminal-preview.svg" alt="GCP Emulator Terminal Preview" width="100%">
+</td>
+</tr>
+</table>
+
+---
+
+## ⚙️ Architecture Flow
+
+```mermaid
+flowchart LR
+    A["gcloud CLI / Terraform /<br/>Google SDKs"] --> B["Go REST Router<br/>(IAM · GCS · Compute · BQ)"]
+    B --> C["In-Process Handlers<br/>&amp; BigQuery SQL Engine"]
+    C --> D["Embedded BoltDB<br/>(Single-File State) + Web UI"]
+```
 
 ## Current status
 
